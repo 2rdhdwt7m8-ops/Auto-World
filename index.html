@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AUTO WORLD | Машины ертөнц</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;
+
+ font-family:Arial,sans-serif;
+
+ background:#10141d;
+
+ color:white;
+
+}
+
+header{
+
+ background:#080b12;
+
+ padding:22px;
+
+ text-align:center;
+
+ border-bottom:2px solid #00c8ff;
+
+}
+
+header h1{margin:0;color:#00c8ff;font-size:32px}
+
+nav{
+
+ display:flex;
+
+ justify-content:center;
+
+ flex-wrap:wrap;
+
+ gap:20px;
+
+ padding:16px;
+
+ background:#171e2b;
+
+}
+
+nav a{color:white;text-decoration:none;font-weight:bold}
+
+nav a:hover{color:#00c8ff}
+
+.hero{
+
+ text-align:center;
+
+ padding:55px 15px;
+
+ background:linear-gradient(120deg,#102b45,#10141d);
+
+}
+
+.hero h2{font-size:35px;margin:0 0 12px}
+
+.hero p{color:#c6d0dc}
+
+input{
+
+ width:90%;
+
+ max-width:500px;
+
+ padding:15px;
+
+ border:0;
+
+ border-radius:10px;
+
+ font-size:16px;
+
+ margin-top:15px;
+
+}
+
+.filters{text-align:center;padding:20px}
+
+button{
+
+ background:#00aeea;
+
+ color:white;
+
+ border:0;
+
+ padding:10px 17px;
+
+ margin:5px;
+
+ border-radius:7px;
+
+ cursor:pointer;
+
+ font-weight:bold;
+
+}
+
+button:hover{background:#007eae}
+
+.container{max-width:1200px;margin:auto;padding:15px}
+
+.grid{
+
+ display:grid;
+
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+ gap:20px;
+
+}
+
+.card{
+
+ background:#1b2433;
+
+ border-radius:13px;
+
+ overflow:hidden;
+
+ transition:.2s;
+
+}
+
+.card:hover{transform:translateY(-5px)}
+
+.card img{width:100%;height:165px;object-fit:cover}
+
+.card-content{padding:15px}
+
+.card h3{margin:5px 0;color:#00c8ff}
+
+.card p{color:#c3ccd8;line-height:1.5}
+
+.details{
+
+ display:none;
+
+ background:#202c3e;
+
+ padding:20px;
+
+ border-radius:12px;
+
+ margin:20px 0;
+
+ line-height:1.7;
+
+}
+
+section{padding:25px 0}
+
+h2.section-title{color:#00c8ff}
+
+footer{
+
+ text-align:center;
+
+ padding:25px;
+
+ background:#080b12;
+
+ color:#9caabb;
+
+ margin-top:35px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🚘 AUTO WORLD</h1>
+
+<p>Дэлхийн автомашины мэдээллийн сан</p>
+
+</header>
+
+<nav>
+
+<a href="#home">Нүүр</a>
+
+<a href="#cars">Машинууд</a>
+
+<a href="#about">Бидний тухай</a>
+
+</nav>
+
+<section class="hero" id="home">
+
+<h2>МАШИНЫ ЕРТӨНЦӨД ТАВТАЙ МОРИЛ!</h2>
+
+<p>Дэлхийн алдартай автомашинуудын тухай сонирхолтой мэдээлэл.</p>
+
+<input id="search" type="text" placeholder="Машины нэрээр хайх..." oninput="showCars()">
+
+</section>
+
+<div class="filters">
+
+<button onclick="filterCars('Бүгд')">Бүгд</button>
+
+<button onclick="filterCars('Спорт')">Спорт</button>
+
+<button onclick="filterCars('SUV')">SUV</button>
+
+<button onclick="filterCars('Цахилгаан')">Цахилгаан</button>
+
+<button onclick="filterCars('Седан')">Седан</button>
+
+<button onclick="filterCars('Тансаг')">Тансаг</button>
+
+</div>
+
+<section class="container" id="cars">
+
+<h2 class="section-title">🌍 АВТОМАШИНЫ КАТАЛОГ</h2>
+
+<div id="details" class="details"></div>
+
+<div class="grid" id="carList"></div>
+
+</section>
+
+<section class="container" id="about">
+
+<h2 class="section-title">AUTO WORLD гэж юу вэ?</h2>
+
+<p> AUTO WORLD нь дэлхийн автомашинуудын тухай мэдээлэл, зураг, онцлогийг нэг дороос харах боломжтой автомашины танин мэдэхүйн вебсайт юм.</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 AUTO WORLD</p>
+
+<p>Машины ертөнцийг бидэнтэй хамт нээ!</p>
+
+</footer>
+
+<script>
+
+const cars = [
+
+{
+
+name:"Toyota Land Cruiser 300",
+
+type:"SUV",year:"2021",
+
+engine:"3.5L V6 Twin Turbo",
+
+power:"415 морины хүч",
+
+country:"Япон",
+
+info:"Бартаат замын чадвар, тав тух, найдвартай байдлаараа алдартай Toyota SUV.",
+
+image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700"
+
+},
+
+{
+
+name:"Ferrari 488 GTB",
+
+type:"Спорт",year:"2015",
+
+engine:"3.9L V8 Twin Turbo",
+
+power:"661 морины хүч",
+
+country:"Итали",
+
+info:"Өндөр хурд, спорт загвар, хүчирхэг хөдөлгүүрээрээ алдартай Ferrari.",
+
+image:"https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=700"
+
+},
+
+{
+
+name:"Tesla Model S",
+
+type:"Цахилгаан",year:"2012",
+
+engine:"Цахилгаан хөдөлгүүр",
+
+power:"Хувилбараас хамаарна",
+
+country:"АНУ",
+
+info:"Урт зай туулах боломжтой, технологид суурилсан цахилгаан седан.",
+
+image:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700"
+
+},
+
+{
+
+name:"Lamborghini Aventador",
+
+type:"Спорт",year:"2011",
+
+engine:"6.5L V12",
+
+power:"Хувилбараас хамаарна",
+
+country:"Итали",
+
+info:"V12 хөдөлгүүртэй, Lamborghini брэндийн алдарт супер машин.",
+
+image:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=700"
+
+},
+
+{
+
+name:"BMW 7 Series",
+
+type:"Тансаг",year:"1977",
+
+engine:"Хөдөлгүүрийн олон хувилбартай",
+
+power:"Хувилбараас хамаарна",
+
+country:"Герман",
+
+info:"BMW-ийн тансаг зэрэглэлийн седан загвар.",
+
+image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700"
+
+},
+
+{
+
+name:"Mercedes-Benz G-Class",
+
+type:"SUV",year:"1979",
+
+engine:"Хөдөлгүүрийн олон хувилбартай",
+
+power:"Хувилбараас хамаарна",
+
+country:"Герман",
+
+info:"Өвөрмөц дөрвөлжин загвар, бартаат замын чадвараараа алдартай.",
+
+image:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700"
+
+},
+
+{
+
+name:"Porsche 911",
+
+type:"Спорт",year:"1964",
+
+engine:"Хувилбараас хамаарна",
+
+power:"Хувилбараас хамаарна",
+
+country:"Герман",
+
+info:"Удаан хугацаанд хөгжүүлэгдсэн Porsche-ийн алдарт спорт машин.",
+
+image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700"
+
+},
+
+{
+
+name:"Toyota Prius",
+
+type:"Седан",year:"1997",
+
+engine:"Hybrid",
+
+power:"Хувилбараас хамаарна",
+
+country:"Япон",
+
+info:"Бензин болон цахилгаан хөдөлгүүрийг хослуулсан hybrid автомашин.",
+
+image:"https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=700"
+
+},
+
+{
+
+name:"Range Rover",
+
+type:"Тансаг",year:"1970",
+
+engine:"Хөдөлгүүрийн олон хувилбартай",
+
+power:"Хувилбараас хамаарна",
+
+country:"Их Британи",
+
+info:"Тансаг хэрэглээ болон бартаат замын чадварыг хослуулсан SUV.",
+
+image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=700"
+
+},
+
+{
+
+name:"Ford Mustang",
+
+type:"Спорт",year:"1964",
+
+engine:"Хувилбараас хамаарна",
+
+power:"Хувилбараас хамаарна",
+
+country:"АНУ",
+
+info:"Америкийн алдарт спорт купе автомашин.",
+
+image:"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=700"
+
+}
+
+];
+
+let currentFilter="Бүгд";
+
+function showCars(){
+
+ const search=document.getElementById("search").value.toLowerCase();
+
+ const list=document.getElementById("carList");
+
+ list.innerHTML="";
+
+ const filtered=cars.filter(car=>
+
+ (currentFilter==="Бүгд" || car.type===currentFilter) &&
+
+ car.name.toLowerCase().includes(search)
+
+ );
+
+ filtered.forEach(car=>{
+
+ const card=document.createElement("div");
+
+ card.className="card";
+
+ card.innerHTML=`
+
+ <img src="${car.image}" alt="${car.name}">
+
+ <div class="card-content">
+
+ <h3>${car.name}</h3>
+
+ <p>${car.year} · ${car.type}</p>
+
+ <button>Дэлгэрэнгүй</button>
+
+ </div>`;
+
+ card.querySelector("button").onclick=()=>showDetails(car);
+
+ list.appendChild(card);
+
+ });
+
+ if(filtered.length===0){
+
+ list.innerHTML="<p>Илэрц олдсонгүй.</p>";
+
+ }
+
+}
+
+function filterCars(type){
+
+ currentFilter=type;
+
+ showCars();
+
+}
+
+function showDetails(car){
+
+ const box=document.getElementById("details");
+
+ box.style.display="block";
+
+ box.innerHTML=`
+
+ <h2>${car.name}</h2>
+
+ <p><b>Үйлдвэрлэсэн он:</b> ${car.year}</p>
+
+ <p><b>Төрөл:</b> ${car.type}</p>
+
+ <p><b>Хөдөлгүүр:</b> ${car.engine}</p>
+
+ <p><b>Хүчин чадал:</b> ${car.power}</p>
+
+ <p><b>Үйлдвэрлэсэн улс:</b> ${car.country}</p>
+
+ <p>${car.info}</p>
+
+ <button onclick="document.getElementById('details').style.display='none'">Хаах</button>
+
+ `;
+
+ box.scrollIntoView({behavior:"smooth"});
+
+}
+
+showCars();
+
+</script>
+
+</body>
+
+</html>
